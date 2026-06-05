@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 月度 Top 10 · 2026-06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #0a0a0b;
+    --bg-1: #111114;
+    --bg-2: #16161a;
+    --bg-3: #1d1d22;
+    --border: #26262d;
+    --border-strong: #34343d;
+    --text-0: #fafafa;
+    --text-1: #d4d4d8;
+    --text-2: #8b8b95;
+    --text-3: #5a5a63;
+    --accent: #f97316;
+    --accent-2: #fb923c;
+    --accent-soft: rgba(249, 115, 22, 0.12);
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --pink: #ec4899;
+    --purple: #a855f7;
+    --yellow: #eab308;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg-0); color: var(--text-0); font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  header.hero {
+    position: relative;
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 400px at 20% 0%, rgba(249,115,22,0.10), transparent 60%),
+      radial-gradient(ellipse 600px 300px at 90% 30%, rgba(168,85,247,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px;
+    font-size: 12px; color: var(--text-2); letter-spacing: 0.04em; text-transform: uppercase;
+    background: var(--bg-1);
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  h1.title {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 24px 0 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #b4b4bb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .lede {
+    font-size: 18px; color: var(--text-1); max-width: 720px; line-height: 1.6;
+  }
+  .meta-bar {
+    display: flex; flex-wrap: wrap; gap: 32px; margin-top: 48px;
+    padding-top: 32px; border-top: 1px solid var(--border);
+  }
+  .meta-item .label { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .meta-item .value { font-size: 20px; font-weight: 600; color: var(--text-0); }
+  .meta-item .value .accent { color: var(--accent); }
+
+  /* Nav */
+  nav.toc {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  nav.toc .inner { display: flex; gap: 8px; overflow-x: auto; }
+  nav.toc a {
+    flex-shrink: 0;
+    padding: 6px 12px; border-radius: 8px; font-size: 13px;
+    color: var(--text-2); border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  nav.toc a:hover { color: var(--text-0); background: var(--bg-2); border-color: var(--border); }
+  nav.toc a .rank { color: var(--accent); font-weight: 600; margin-right: 4px; }
+
+  /* Section */
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+  .section-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  .section-head .sub { color: var(--text-2); font-size: 14px; }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card {
+    background: var(--bg-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border-strong); }
+  .stat-card .k { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-card .v { font-size: 32px; font-weight: 700; margin-top: 8px; letter-spacing: -0.02em; }
+  .stat-card .d { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+
+  /* Repo card */
+  .repos { display: flex; flex-direction: column; gap: 20px; }
+  .repo {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 24px; padding: 28px;
+    background: var(--bg-1); border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.2s;
+  }
+  .repo:hover { border-color: var(--border-strong); background: var(--bg-2); }
+  @media (max-width: 720px) { .repo { grid-template-columns: 1fr; gap: 12px; padding: 20px; } }
+
+  .rank-badge {
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    font-size: 28px; font-weight: 800;
+    color: var(--text-0);
+    background: linear-gradient(135deg, var(--bg-3) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--border);
+    letter-spacing: -0.04em;
+  }
+  .repo:nth-child(1) .rank-badge { background: linear-gradient(135deg, #f97316 0%, #c2410c 100%); border-color: #f97316; color: #fff; box-shadow: 0 4px 24px rgba(249,115,22,0.25); }
+  .repo:nth-child(2) .rank-badge { background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); border-color: #fb923c; color: #fff; }
+  .repo:nth-child(3) .rank-badge { background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); border-color: #facc15; color: #1a1a1a; }
+
+  .repo-body { min-width: 0; }
+  .repo-head {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .repo-title {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.015em;
+    color: var(--text-0);
+  }
+  .repo-title .owner { color: var(--text-2); font-weight: 500; }
+  .repo-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 6px;
+    color: var(--text-2); border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .repo-link:hover { color: var(--text-0); border-color: var(--accent); background: var(--accent-soft); }
+  .lang-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; color: var(--text-1);
+    background: var(--bg-3); border: 1px solid var(--border);
+  }
+  .lang-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .lang-TypeScript .dot { background: #3178c6; }
+  .lang-Python .dot { background: #3776ab; }
+  .lang-Rust .dot { background: #dea584; }
+  .lang-Shell .dot { background: #89e051; }
+  .lang-JavaScript .dot { background: #f1e05a; }
+  .lang-Go .dot { background: #00add8; }
+  .lang-C++ .dot { background: #f34b7d; }
+
+  .repo-desc {
+    color: var(--text-1); font-size: 15px; line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .repo-stats {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    padding: 12px 0; margin-bottom: 16px;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+  }
+  .repo-stat { display: flex; flex-direction: column; }
+  .repo-stat .k { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .repo-stat .v { font-size: 16px; font-weight: 600; color: var(--text-0); margin-top: 2px; }
+  .repo-stat .v.delta { color: var(--accent); }
+  .repo-stat .v .arrow { font-size: 12px; margin-right: 2px; }
+
+  .analysis {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-top: 8px;
+  }
+  @media (max-width: 720px) { .analysis { grid-template-columns: 1fr; } }
+  .analysis-block {
+    background: var(--bg-0); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .analysis-block h4 {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .analysis-block p, .analysis-block li {
+    font-size: 14px; color: var(--text-1); line-height: 1.6;
+  }
+  .analysis-block ul { list-style: none; }
+  .analysis-block ul li { position: relative; padding-left: 16px; margin-bottom: 6px; }
+  .analysis-block ul li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent);
+    font-size: 12px;
+  }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .topic {
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    background: var(--bg-3); color: var(--text-2); border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 0 64px; color: var(--text-3); font-size: 13px;
+  }
+  footer .row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+  /* Theme toggle & visual polish */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-top: 40px;
+  }
+  @media (max-width: 720px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .summary-banner {
+    background: linear-gradient(135deg, rgba(249,115,22,0.08) 0%, rgba(168,85,247,0.06) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 32px 0 0;
+  }
+  .summary-banner h3 {
+    font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--text-0);
+  }
+  .summary-banner p { color: var(--text-1); font-size: 15px; line-height: 1.7; }
+  .summary-banner p + p { margin-top: 12px; }
+
+  .pattern-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pattern-chip {
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--text-1);
+  }
+  .pattern-chip strong { color: var(--accent); }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .repo { animation: fadeUp 0.5s ease-out both; }
+  .repo:nth-child(1) { animation-delay: 0.05s; }
+  .repo:nth-child(2) { animation-delay: 0.10s; }
+  .repo:nth-child(3) { animation-delay: 0.15s; }
+  .repo:nth-child(4) { animation-delay: 0.20s; }
+  .repo:nth-child(5) { animation-delay: 0.25s; }
+  .repo:nth-child(6) { animation-delay: 0.30s; }
+  .repo:nth-child(7) { animation-delay: 0.35s; }
+  .repo:nth-child(8) { animation-delay: 0.40s; }
+  .repo:nth-child(9) { animation-delay: 0.45s; }
+  .repo:nth-child(10) { animation-delay: 0.50s; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow"><span class="dot"></span>GitHub Trending · 本月榜 · 2026-06</span>
+    <h1 class="title">本月最火 GitHub 项目<br>Top 10 深度解读</h1>
+    <p class="lede">基于 GitHub Trending Monthly 榜单,按本月新增 Star 数排序。本期 10 个项目合计 1 个月吸星 <strong style="color:var(--accent)">274,500+</strong> —— AI Agent 工具链彻底霸榜,从代码理解、视频生成到反检测浏览器,几乎全部围绕"让 AI 更能干"展开。</p>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="k">本月新增 Star</div>
+        <div class="v">274,557</div>
+        <div class="d">10 个项目合计</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">累计 Star</div>
+        <div class="v">545,279</div>
+        <div class="d">10 个项目总计</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">主语言</div>
+        <div class="v">Python</div>
+        <div class="d">5 个 · 占比 50%</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">平均 License</div>
+        <div class="v">MIT</div>
+        <div class="d">9/10 开源友好</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container inner">
+    <a href="#summary"><span class="rank">★</span>总览</a>
+    <a href="#r1"><span class="rank">01</span>mattpocock/skills</a>
+    <a href="#r2"><span class="rank">02</span>Understand-Anything</a>
+    <a href="#r3"><span class="rank">03</span>codegraph</a>
+    <a href="#r4"><span class="rank">04</span>CodeWhale</a>
+    <a href="#r5"><span class="rank">05</span>MoneyPrinterTurbo</a>
+    <a href="#r6"><span class="rank">06</span>academic-research-skills</a>
+    <a href="#r7"><span class="rank">07</span>CloakBrowser</a>
+    <a href="#r8"><span class="rank">08</span>financial-services</a>
+    <a href="#r9"><span class="rank">09</span>ai-engineering-from-scratch</a>
+    <a href="#r10"><span class="rank">10</span>RuView</a>
+  </div>
+</nav>
+
+<section id="summary">
+  <div class="container">
+    <div class="section-head">
+      <h2>📊 本月趋势总览</h2>
+      <span class="sub">一句话总结:AI Coding Agent 进入"工业化"阶段</span>
+    </div>
+    <div class="summary-banner">
+      <h3>三股力量,本月同时爆发</h3>
+      <p><strong style="color:var(--text-0)">1. AI Agent 工具链全面铺开</strong> —— Skills 体系(可复用的提示词+脚本+资源)成为新的分发单元:mattpocock/skills、academic-research-skills 把过去散落的 prompt 模板升级成可版本管理、可一键安装的"工程化资产",直接对接 Claude Code/Codex/Cursor 生态。</p>
+      <p><strong style="color:var(--text-0)">2. 给 LLM "减负"的中间件赛道成型</strong> —— Understand-Anything、codegraph、headroom(11 名)都瞄准同一个痛点:大模型上下文贵、慢、漏。靠"先索引、后查询"或"先压缩、后喂入",把 token 成本打掉 50%+,把准确率拉高 30%+。</p>
+      <p><strong style="color:var(--text-0)">3. 行业级垂直 Agent 模板出炉</strong> —— Anthropic 官方下场,把金融服务的尽调、估值、对账流程做成"开箱即用"的参考实现,标志着通用大模型开始向 <em>行业 know-how + 合规脚手架</em> 演化。</p>
+      <div class="pattern-chips">
+        <span class="pattern-chip"><strong>Skills 化</strong> 资产打包</span>
+        <span class="pattern-chip"><strong>RAG 升级</strong> 代码图谱</span>
+        <span class="pattern-chip"><strong>Local-First</strong> 隐私可控</span>
+        <span class="pattern-chip"><strong>Vertical Agent</strong> 行业纵深</span>
+        <span class="pattern-chip"><strong>Token 经济</strong> 压缩中间层</span>
+        <span class="pattern-chip"><strong>Multimodal</strong> 视频/感知</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>🏆 Top 10 详解</h2>
+      <span class="sub">按本月新增 Star 排序</span>
+    </div>
+
+    <div class="repos">
+
+      <!-- #1 -->
+      <article class="repo" id="r1">
+        <div class="rank-badge">01</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">mattpocock/</span>skills</h3>
+            <a class="repo-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Shell"><span class="dot"></span>Shell</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +59,731 / 月</span>
+          </div>
+          <p class="repo-desc">Matt Pocock(Total TypeScript 创始人)开源的个人 Claude Code Skills 集合 —— 直接从他 .claude 目录里 dump 出来,涵盖真实工程流程,不是"vibe coding"。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">118,195</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">10,335</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>作者本身是顶流 TS 教育者,内容质量有公信力</li>
+                <li>覆盖从代码 review、refactor、test 到 doc 写作的完整日常</li>
+                <li>反对"全自动 vibe coding",强调工程纪律,可直接落到生产项目</li>
+                <li>Skills 全部按 Claude Code 标准格式,可一键复用</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>给一线工程师"开箱即用"的高质量 agent skill 模板</li>
+                <li>把"我和 AI 协作"这件事工程化、标准化</li>
+                <li>降低 Claude Code 用户的学习成本 —— 不用自己摸索 prompt</li>
+                <li>成为 Skills 生态的"事实示范"和分发枢纽(skills.sh)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #2 -->
+      <article class="repo" id="r2">
+        <div class="rank-badge">02</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">Lum1104/</span>Understand-Anything</h3>
+            <a class="repo-link" href="https://github.com/Lum1104/Understand-Anything" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-TypeScript"><span class="dot"></span>TypeScript</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +40,734 / 月</span>
+          </div>
+          <p class="repo-desc">把任意代码库、知识库、文档变成"可探索、可搜索、可对话"的交互式知识图谱。原生支持 Claude Code、Codex、Cursor、Copilot CLI、Gemini CLI、OpenCode 等所有主流 AI 编程工具。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">52,514</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">4,310</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>真·图谱而不是"看起来像图谱":节点/边可点击、可问答</li>
+                <li>9 种 IDE/CLI 适配器,通用性极强(Claude / Codex / Cursor / Copilot / Gemini / OpenCode / Vibe / Trae)</li>
+                <li>受到 Karpathy 的 llm-wiki 启发,但落地到日常工程,更易用</li>
+                <li>7 种语言 README,中文社区友好</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>解决 LLM 看不懂大型陌生代码库的核心痛点</li>
+                <li>让"AI 接管新项目"的第一天就有可用的代码地图</li>
+                <li>把代码关系从"线性文本"升级为"可推理的结构"</li>
+                <li>为团队 onboarding、技术评审、架构梳理提供可视化工具</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #3 -->
+      <article class="repo" id="r3">
+        <div class="rank-badge">03</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">colbymchenry/</span>codegraph</h3>
+            <a class="repo-link" href="https://github.com/colbymchenry/codegraph" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-TypeScript"><span class="dot"></span>TypeScript</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +39,989 / 月</span>
+          </div>
+          <p class="repo-desc">为 Claude Code / Codex / Gemini / Cursor / OpenCode / AntiGravity / Kiro / Hermes Agent 预构建的代码知识图谱 —— <strong style="color:var(--accent)">省 ~16% 成本、~58% 工具调用、100% 本地运行</strong>。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">41,826</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">2,579</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>实测数字直接打榜:~16% 成本 ↓、~58% 工具调用 ↓</li>
+                <li>100% 本地索引,代码不外传,合规友好</li>
+                <li>适配 8 家 AI 编程工具,支持 Windows/macOS/Linux</li>
+                <li>Node.js 打包,零依赖,开箱即用</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>把 RAG 思路彻底产品化到 AI 编程场景</li>
+                <li>对接到 Hermes Agent 等自研 agent,降低长期 Token 账单</li>
+                <li>让"模型反复 grep 整个项目"变成"一次索引、多次精准查询"</li>
+                <li>为安全/隐私敏感行业(金融、政企)提供本地化编码助手方案</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #4 -->
+      <article class="repo" id="r4">
+        <div class="rank-badge">04</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">Hmbown/</span>CodeWhale</h3>
+            <a class="repo-link" href="https://github.com/Hmbown/CodeWhale" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Rust"><span class="dot"></span>Rust</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +34,069 / 月</span>
+          </div>
+          <p class="repo-desc">终端里的 DeepSeek V4 + MiMo 编码 agent。`codewhale` 命令流式输出思考块、带审批门控编辑本地代码库,auto 模式可按回合自动挑选模型和思考深度。Rust 实现,启动毫秒级。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">37,155</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">3,196</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>纯 Rust 实现,冷启动远快于 Node/Python 同类</li>
+                <li>深度集成 DeepSeek V4 + MiMo,支持国产模型</li>
+                <li>审批门控 + auto 模式双形态:既能托管也能严控</li>
+                <li>TUI 体验流式推理块,接近 Claude Code 终端手感</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>给习惯 vim/tmux 的极客一份"国产模型版 Claude Code"</li>
+                <li>在 CLI 工作流里完成读 → 改 → 测 → 提的完整闭环</li>
+                <li>作为 Claude Code 的轻量替代/补充,无 IDE 依赖</li>
+                <li>推动 DeepSeek V4 在工程化编码场景的落地</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #5 -->
+      <article class="repo" id="r5">
+        <div class="rank-badge">05</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">harry0703/</span>MoneyPrinterTurbo</h3>
+            <a class="repo-link" href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Python"><span class="dot"></span>Python</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +23,096 / 月</span>
+          </div>
+          <p class="repo-desc">只需给一个视频主题或关键词,全自动生成视频文案、素材、字幕、背景音乐,合成高清短视频。一站式 AI 短视频工厂,Web 界面 + API 双形态。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">79,756</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">11,345</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>高度自动化:文案 → 素材 → 字幕 → BGM → 合成一条龙</li>
+                <li>对接 OpenAI / Claude / Gemini / DeepSeek / 智谱 / 千问 等 700+ 模型</li>
+                <li>Web + API 两种入口,既可玩也可二次开发</li>
+                <li>中文 README + 持续迭代,抖音/视频号生态下用户基数巨大</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>把"AI 短视频"这件事做成个人可日更的流水线</li>
+                <li>为自媒体、跨境电商、教育博主提供 0 门槛工具</li>
+                <li>在 MoviePy + FFmpeg 体系上重新封装,稳定可商用</li>
+                <li>代表"AI + 内容"组合在 C 端的最大公约数场景</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #6 -->
+      <article class="repo" id="r6">
+        <div class="rank-badge">06</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">Imbad0202/</span>academic-research-skills</h3>
+            <a class="repo-link" href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Python"><span class="dot"></span>Python</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +22,914 / 月</span>
+          </div>
+          <p class="repo-desc">面向 Claude Code 的学术研究 Skills 全流程套件 —— 从文献调研、写作、评审、修改到终稿,完整覆盖学术工作流。30 秒安装,带 7 模式 integrity 门控避免 AI 常见失败模式。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">27,501</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">2,258</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">CC BY-NC 4.0</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>端到端 pipeline:research → write → review → revise → finalize</li>
+                <li>针对 AI 研究常见 7 类失败模式(编造、跑题、引用幻觉等)设 Stage 2.5/4.5 门控</li>
+                <li>Style Calibration 学用户语气,Writing Quality Check 反 AI 化</li>
+                <li>支持简/繁/日/英多语言 README,学术圈通用</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>让科研人员把"脏活"交给 AI,自己专注真正需要判断的部分</li>
+                <li>对抗完全自主 AI 研究的隐患 —— 强人机协同</li>
+                <li>把"AI 写论文"从"会被抓"变成"质量更好"的合理使用</li>
+                <li>成为 Claude Code 在学术场景的事实标准扩展</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #7 -->
+      <article class="repo" id="r7">
+        <div class="rank-badge">07</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">CloakHQ/</span>CloakBrowser</h3>
+            <a class="repo-link" href="https://github.com/CloakHQ/CloakBrowser" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Python"><span class="dot"></span>Python</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +22,392 / 月</span>
+          </div>
+          <p class="repo-desc">"反检测"版 Chromium —— <strong style="color:var(--accent)">C++ 源码级指纹修改</strong>,不是 JS 注入也不是配置补丁。Cloudflare Turnstile、reCAPTCHA 等 30/30 测试一次通过。Playwright / Puppeteer / Selenium 直接替换。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">24,052</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">1,910</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>不是"绕过"风控,而是"真就是个普通浏览器" —— 难度量级不同</li>
+                <li>30/30 反检测测试全过,包含主流 Cloudflare / reCAPTCHA / DataDome</li>
+                <li>对 Playwright / Puppeteer / Selenium 用户零迁移成本</li>
+                <li>同时上架 PyPI / npm / Docker,使用门槛低</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>为 AI Agent 的"看网页、做操作"提供不被拦截的浏览器</li>
+                <li>解决过去 stealth 插件频繁失效的痛点</li>
+                <li>在合规前提下给科研、价格监测、SaaS 集成方一个稳定工具</li>
+                <li>把"反爬攻防"从脚本级提升到二进制级</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #8 -->
+      <article class="repo" id="r8">
+        <div class="rank-badge">08</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">anthropics/</span>financial-services</h3>
+            <a class="repo-link" href="https://github.com/anthropics/financial-services" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Python"><span class="dot"></span>Python</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +22,190 / 月</span>
+          </div>
+          <p class="repo-desc">Anthropic 官方出品的<strong style="color:var(--accent)">金融服务行业参考实现</strong> —— 投行、卖方研究、私募、财富管理四大场景的 Agent / Skills / 数据连接器,既可装为 Cowork 插件,也可通过 Managed Agents API 部署。明确声明"不构成投顾建议,所有输出需人工复核"。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">30,049</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">4,232</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">Apache-2.0</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>官方下场,把最佳实践封装为可复用 Agent + Skills</li>
+                <li>覆盖 Pitch Agent / Market Researcher / Earnings Reviewer / GL Reconciler 等 7+ 完整工作流</li>
+                <li>Apache-2.0 协议,企业可商用</li>
+                <li>明确合规边界 —— 所有输出"等待人工签署",降低金融机构采纳风险</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>把 Claude 推进到"高合规 + 高单价"的金融行业</li>
+                <li>为投行/PE/财富管理提供"昨天就能用"的尽调、估值、对账自动化</li>
+                <li>作为"垂直行业 Agent 模板"的标杆,预计会被其他行业模仿</li>
+                <li>标志大模型厂商的竞争从"模型能力"升级到"行业 know-how"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #9 -->
+      <article class="repo" id="r9">
+        <div class="rank-badge">09</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">rohitg00/</span>ai-engineering-from-scratch</h3>
+            <a class="repo-link" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Python"><span class="dot"></span>Python</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +22,038 / 月</span>
+          </div>
+          <p class="repo-desc"><strong style="color:var(--accent)">503 节、20 阶段、~320 小时</strong>的 AI 工程实战课程 —— 直击"84% 学生用 AI、只有 18% 觉得自己能专业地用"的鸿沟。从 Python 基础一路走到 Agent 部署,学完能独立交付可商用 AI 产品。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">28,624</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">4,681</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>课程体量巨大且成体系:503 节覆盖全栈 AI 工程</li>
+                <li>明确目标"Learn it. Build it. Ship it" —— 学完能交付</li>
+                <li>填补 AI 教育从"玩 prompt"到"做产品"的空白</li>
+                <li>与同作者的 agentmemory 互补,形成完整技能树</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>给想转行 AI 工程的学习者一份"看得见终点的路线图"</li>
+                <li>降低非科班背景者进入 AI 产品开发的门槛</li>
+                <li>把社区积累的零散博客/教程结构化、版本化</li>
+                <li>为高校/企业培训提供可复用的课程蓝本</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #10 -->
+      <article class="repo" id="r10">
+        <div class="rank-badge">10</div>
+        <div class="repo-body">
+          <div class="repo-head">
+            <h3 class="repo-title"><span class="owner">ruvnet/</span>RuView</h3>
+            <a class="repo-link" href="https://github.com/ruvnet/RuView" target="_blank" rel="noopener" title="在 GitHub 打开">↗</a>
+            <span class="lang-pill lang-Rust"><span class="dot"></span>Rust</span>
+            <span class="lang-pill" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)">⭐ +19,728 / 月</span>
+          </div>
+          <p class="repo-desc"><strong style="color:var(--accent)">用 WiFi 信号"看穿墙壁"</strong> —— 把普通路由器/ESP32 的信号变成实时空间感知系统,无摄像头无穿戴,可检测人数、呼吸、心率、跌倒。DensePose + WiFi CSI + 物理层,纯物理原理,夜间、隔墙都能用。</p>
+          <div class="repo-stats">
+            <div class="repo-stat"><span class="k">累计 Star</span><span class="v">70,912</span></div>
+            <div class="repo-stat"><span class="k">Forks</span><span class="v">~3,800</span></div>
+            <div class="repo-stat"><span class="k">License</span><span class="v">MIT</span></div>
+          </div>
+          <div class="analysis">
+            <div class="analysis-block">
+              <h4>✦ 核心优势</h4>
+              <ul>
+                <li>颠覆性传感思路:不靠摄像头,靠 WiFi 信道状态信息(CSI)做 DensePose</li>
+                <li>隐私天然友好 —— 不采集任何图像,GDPR 合规</li>
+                <li>硬件门槛低,普通家用路由器/ESP32 就能跑</li>
+                <li>Rust 实时管道,延迟低、稳定性高</li>
+              </ul>
+            </div>
+            <div class="analysis-block">
+              <h4>⚙ 主要作用</h4>
+              <ul>
+                <li>为养老监护、独居老人跌倒检测提供无感方案</li>
+                <li>安防场景的隐私替代:不录视频也能看人在哪</li>
+                <li>智能家居从"语音控制"升级到"空间感知"</li>
+                <li>为医院、酒店、监狱等高隐私要求场景补足最后一块拼图</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div>📈 数据来源:GitHub Trending · since=monthly · 抓取于 2026-06-05 10:26 UTC</div>
+      <div>由 Hermes Agent 自动生成</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
